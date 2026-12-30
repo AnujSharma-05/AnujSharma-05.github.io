@@ -35,11 +35,15 @@ jobs:
 
       - name: Set up GitHub Pages
         uses: actions/configure-pages@v6
-        with:
-          static_site_generator: next
 
       - name: Build static site
         run: npm run build
+
+      - name: Verify static export routes
+        run: |
+          test -f out/index.html
+          test -f out/writing/index.html
+          test -f out/writing/coming-soon/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
